@@ -72,7 +72,11 @@ git checkout pre-roman-redesign -- .
 6. **Duplicated markup.** The loader, header and footer markup is repeated in `index.html` and `projects.html`, because there is no build step. If you change one, change the other.
 7. **404 base path.** `404.html` sets a `<base>` from the URL path. Under `/AbdulSaif.github.io/` it uses that prefix, and otherwise `/`, so its styles load from any missing URL on the site.
 8. **Dead demo links.** The Robot Workflow Copilot Azure demo (returned 502) and lastmile.cyou (returned 530) are kept as commented-out `demo:` lines in `data.js`. Uncomment one when the site is back up. Last Mile Food still links to the LinkedIn post.
-9. **Lighthouse fixes made during verification:**
+9. **Edits made on GitHub that the local copy didn't have.**
+   - `origin/main` had seven web-editor commits (the latest on 16 July 2026) that were never pulled into this local copy. They edit the old design's `index.html` / `projects.html`, and mostly contain the projects and titles you asked not to restore.
+   - One fact was new: **"Summer Cohort, Harvard Business School Foundry (June 2026)"**. It is now the first entry in `education`. It is marked `alumni: false`, so it is not listed as a school in the structured data.
+   - The remote history was merged in without a force push, so nothing was rewritten. The redesigned files were kept.
+10. **Lighthouse fixes made during verification:**
    - `#main` reserves a full screen of height before content renders, which removed a 0.3 layout shift on the projects page.
    - The monogram link has hidden "Home:" text, because Lighthouse read "MAS" as the Spanish word *más* ("more").
 

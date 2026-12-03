@@ -160,7 +160,7 @@
       '<figure class="niche" data-reveal><picture><source srcset="' + ph.src + '" type="image/webp"><img src="' + ph.fallback + '" width="' + ph.width + '" height="' + ph.height + '" alt="' + ph.alt + '" loading="lazy" decoding="async"></picture></figure>' +
       '<div class="bio" data-reveal>' + D.about.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
       '<div class="tabula" data-reveal><h3>Education</h3>' + D.education.map(function (e) {
-        return '<p class="degree"><strong>' + e.degree + "</strong><span>" + e.school + " · " + e.date + "</span></p>";
+        return '<p class="degree"><strong>' + e.degree + "</strong><span>" + e.school + ' <span class="nowrap">· ' + e.date + "</span></span></p>";
       }).join("") + "</div>" +
       '<details class="curriculum" data-reveal><summary><span class="plus" aria-hidden="true"></span>Curriculum<span class="plus" aria-hidden="true"></span></summary><div class="cw">' +
       D.coursework.map(function (g) { return "<h4>" + g.group + "</h4><ul>" + g.courses.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul>"; }).join("") +
@@ -260,7 +260,7 @@
       "@context": "https://schema.org", "@type": "Person", name: plain(D.site.name), url: D.site.url,
       jobTitle: plain(D.site.role.split("|")[0]).trim(), image: D.site.url + D.site.photo.fallback,
       email: D.links.email, address: { "@type": "PostalAddress", addressLocality: "Boston", addressRegion: "MA", addressCountry: "US" },
-      alumniOf: D.education.map(function (e) { return { "@type": "CollegeOrUniversity", name: e.school }; }),
+      alumniOf: D.education.filter(function (e) { return e.alumni !== false; }).map(function (e) { return { "@type": "CollegeOrUniversity", name: e.school }; }),
       sameAs: [D.links.github, D.links.linkedin]
     });
     doc.head.appendChild(s);

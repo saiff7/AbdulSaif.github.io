@@ -36,6 +36,8 @@ window.PORTFOLIO = {
   ],
 
   education: [
+    // From your July 2026 GitHub edit. `alumni: false` keeps a short program out of the JSON-LD "alumniOf" list.
+    { degree: "Summer Cohort", school: "Harvard Business School Foundry", date: "June 2026", alumni: false },
     { degree: "MS in Information Technology", school: "University of Massachusetts Boston", date: "May 2026" },
     { degree: "BE in Computer Science", school: "Osmania University, India", date: "June 2023" }
   ],
