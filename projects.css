@@ -301,3 +301,210 @@
         font-size: 2rem;
     }
 }
+
+/* ===== Project page additions ===== */
+
+/* Headline numbers under the page title */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin-top: 2.5rem;
+}
+
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-stat strong {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+}
+
+.hero-stat span {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* Anchor offset so fixed navbar + sticky filter don't cover the title */
+.project-detail {
+    scroll-margin-top: 190px;
+}
+
+.project-title-section {
+    flex: 1 1 520px;
+    min-width: 0;
+}
+
+.project-tagline {
+    max-width: 760px;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+.project-badge.featured {
+    position: static;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+/* Key numbers for each project */
+.impact-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: -1.5rem 0 2.5rem;
+}
+
+.impact {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.impact strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+.impact span {
+    color: var(--text-light);
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+/* Problem / what I built */
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.story {
+    background: white;
+    padding: 1.8rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.story h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.story h4 i {
+    color: var(--primary-color);
+}
+
+.project-description-section .story p {
+    margin-bottom: 0;
+    font-size: 1.05rem;
+}
+
+/* Link buttons */
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.project-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-link-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+}
+
+.project-link-btn.secondary {
+    background: var(--dark-bg);
+}
+
+@media (max-width: 768px) {
+    .project-detail {
+        scroll-margin-top: 230px;
+    }
+
+    .project-title-section {
+        flex-basis: auto;
+    }
+
+    .project-title-section h2 {
+        font-size: 1.9rem;
+    }
+
+    .project-tagline {
+        font-size: 1.05rem;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .impact-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .impact strong {
+        font-size: 1.3rem;
+    }
+
+    .project-features,
+    .tech-stack-detail,
+    .story {
+        padding: 1.5rem;
+    }
+
+    .tech-tags-large .tech-tag {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .filter-section {
+        top: 88px;
+        padding: 1rem;
+    }
+
+    .filter-buttons {
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .project-detail {
+        scroll-margin-top: 250px;
+    }
+}
