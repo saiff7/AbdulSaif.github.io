@@ -12,10 +12,10 @@ git checkout pre-roman-redesign -- .
 
 **All words, numbers and links live in one file: [`assets/js/data.js`](assets/js/data.js).** Both pages are rendered from it.
 
-- **Your name** is stored once, in `site.name`. The nav monogram (MAS), page titles, the hero, the footer, the contact arch inscription and the JSON-LD all derive from it.
-- **Counts and Roman numerals are computed.** "XI projects", project numbers, filter-tab counts and the "See All 11 Projects" button update automatically. The only typed stat is "400+ automated tests" (`stats` in `data.js`).
+- **Your name** is stored once, in `site.name`. The nav monogram (ASM), page titles, the hero, the footer, the contact arch inscription and the JSON-LD all derive from it.
+- **Counts and Roman numerals are computed.** "X projects", project numbers, filter-tab counts and the "See All 10 Projects" button update automatically. The only typed stat is "400+ automated tests" (`stats` in `data.js`).
 - **To add a project,** copy one object in `projects`, give it a unique `slug`, fill in the fields and set `featured: true` if it should be one of the 6 on the home page. Optional fields:
-  - `image`: a screenshot path with width, height and alt text. Without one, a placeholder plate is drawn.
+  - `image`: a screenshot with `src`, `width`, `height` and `alt`, plus an optional `caption`. It can also be a list of screenshots: the first gets the pediment frame, and the rest follow as smaller captioned plates (see Conflict Check). Without one, a placeholder plate is drawn.
   - `badge` / `cardBadge`: the small pediment label.
   - `results`: the "Eventus" bullet list.
   - `solutionLabel`: defaults to "What I built".
@@ -59,19 +59,17 @@ git checkout pre-roman-redesign -- .
 
 ## Decisions I made (no input was needed, but you may want to review)
 
-1. **Degree wording.**
-   - The About paragraph used to say "pursuing a Master's in Computer Science and Information Systems". It now says "with a Master's in Information Technology from the University of Massachusetts Boston", to match the education entry you specified ("MS in Information Technology · May 2026").
-   - Listed in `CONTENT_TODO.md` to confirm.
+1. **Degree wording.** Following your instructions, it reads "MS in Computer Science and Information Technology" in both Education and About.
 2. **Contrast tokens.** The palette was adjusted slightly so all text passes WCAG AA:
    - Gold `#B08D3C` is used only for ornaments and lines. On the light marble it measured 2.75:1, which is too low for text.
    - Gold text uses a new `--gold-text` token: `#7A5C1E` in Day, `#D4B05E` in Night.
    - Night red was lightened from `#C2564A` to `#D4705F`.
 3. **Nav mapping.** The left side has About / Projects / Skills, the centre has the monogram (which acts as Home), and the right side has Experience / Contact plus the theme toggle.
 4. **Greeting.** "Hi, I'm" was kept above your name in the hero.
-5. **Contact arch inscription.** The attic of the arch carries your name in Roman capitals (U → V: MOHAMMED · ABDVL · SAIF). It is decorative and hidden from screen readers.
+5. **Contact arch inscription.** The attic of the arch carries your name in Roman capitals (U → V: ABDVL · SAIF · MOHAMMED). It is decorative and hidden from screen readers.
 6. **Duplicated markup.** The loader, header and footer markup is repeated in `index.html` and `projects.html`, because there is no build step. If you change one, change the other.
 7. **404 base path.** `404.html` sets a `<base>` from the URL path. Under `/AbdulSaif.github.io/` it uses that prefix, and otherwise `/`, so its styles load from any missing URL on the site.
-8. **Dead demo links.** The Robot Workflow Copilot Azure demo (returned 502) and lastmile.cyou (returned 530) are kept as commented-out `demo:` lines in `data.js`. Uncomment one when the site is back up. Last Mile Food still links to the LinkedIn post.
+8. **Dead demo links removed.** The Robot Workflow Copilot Azure demo (502) and lastmile.cyou (530) are removed completely, as you asked. Last Mile Food still links to the LinkedIn post.
 9. **Edits made on GitHub that the local copy didn't have.**
    - `origin/main` had seven web-editor commits (the latest on 16 July 2026) that were never pulled into this local copy. They edit the old design's `index.html` / `projects.html`, and mostly contain the projects and titles you asked not to restore.
    - One fact was new: **"Summer Cohort, Harvard Business School Foundry (June 2026)"**. It is now the first entry in `education`. It is marked `alumni: false`, so it is not listed as a school in the structured data.
@@ -79,6 +77,31 @@ git checkout pre-roman-redesign -- .
 10. **Lighthouse fixes made during verification:**
    - `#main` reserves a full screen of height before content renders, which removed a 0.3 layout shift on the projects page.
    - The monogram link has hidden "Home:" text, because Lighthouse read "MAS" as the Spanish word *más* ("more").
+
+## Update: 3 December 2026
+
+Changes you asked for:
+
+- **Name** is now "Abdul Saif Mohammed", matching LinkedIn. The monogram became ASM, the share image was regenerated, and the page titles and meta tags were updated.
+- **Degree:** "MS in Computer Science and Information Technology, University of Massachusetts Boston · May 2026". The Harvard Business School Foundry Summer Cohort is kept as it was.
+- **About** was rewritten from your summary:
+  - an entry-level data and automation builder
+  - a bulleted list of BuildSignal, PayOps Sentinel, Robot Workflow Copilot, Campus Data Hub and the real estate model
+  - Rendrl and your tools
+  - the roles you're looking for
+
+  The "Machine Learning Engineer" bio line is gone.
+- **AI Video Editing Agent** removed. The site now has 10 projects and 2 hackathon builds, and every count updated automatically.
+- **Dead demo links** for Robot Workflow Copilot and Last Mile Food removed.
+- **Conflict Check screenshots added:**
+  - The Power Apps request form, cropped to the app canvas. The black redaction bar beside the title was filled in with the surrounding background, so whatever it covered stays hidden.
+  - The Power Automate flow, split at the "Compose" step into two columns with a connector, so the tall flow fits as one landscape image.
+
+Wording I chose, which you may want to review:
+
+- Your summary said Robot Workflow Copilot was "deployed live on Azure". The About list leaves out "live", because that demo link no longer works.
+- The real estate model is described as "trained on 2.2M listings, R² 0.84 on homes it never saw". This matches the project section; your 83.96% figure is the same number written as a percentage.
+- I left out "Built at Red Hat × IBM's Open Accelerator hackathon". That hackathon build was the video-editing agent you asked me to remove.
 
 ## Verification
 
@@ -98,7 +121,7 @@ git checkout pre-roman-redesign -- .
   | Mobile | 99 | 100 | 100 | 100 |
   | Desktop | 100 | 100 | 100 | 100 |
 
-- **Content fidelity:** every link and every number on the old pages is still present. Nothing new was added except computed counts and screen-reader numeral labels.
+- **Content fidelity:** every link and every number on the old pages is still present, apart from the content removed on request in the 3 December update. Nothing new was added except computed counts and screen-reader numeral labels.
 - **Sizes:**
   - `main.js` about 34 KB, `styles.css` about 36 KB, `data.js` about 26 KB
   - project screenshots are all under 80 KB
