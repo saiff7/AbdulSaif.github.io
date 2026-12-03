@@ -10,13 +10,13 @@
  */
 window.PORTFOLIO = {
   site: {
-    name: "Mohammed Abdul Saif",
+    name: "Abdul Saif Mohammed",
     shortName: "Abdul Saif",
     role: "Data &amp; AI Automation | Python · SQL · FastAPI · Power Platform",
     summary: "I build tools that catch costly data mistakes and automate slow manual work, using AI where it helps and keeping people in control.",
     location: "Boston, MA",
     url: "https://saiff7.github.io/AbdulSaif.github.io/",
-    photo: { src: "assets/img/profile.webp", fallback: "assets/img/profile.jpg", width: 600, height: 800, alt: "Mohammed Abdul Saif standing in the arched, coffered reading room of the Boston Public Library" },
+    photo: { src: "assets/img/profile.webp", fallback: "assets/img/profile.jpg", width: 600, height: 800, alt: "Abdul Saif Mohammed standing in the arched, coffered reading room of the Boston Public Library" },
     lookingFor: "I'm looking for Data Analyst, Business Analyst, Automation and Python roles in Boston or remote across the US.",
     projectsSubtitle: "Tools that catch costly data mistakes, automate slow manual work, and use AI with a human in control.",
     projectsCta: "I'm looking for Data Analyst, Business Analyst, Automation and Python roles in Boston or remote."
@@ -29,16 +29,30 @@ window.PORTFOLIO = {
     linkedin: "https://linkedin.com/in/saifmd7777"
   },
 
+  /*
+   * About paragraphs. A string is one paragraph; { intro, items } is a paragraph
+   * followed by a bulleted list.
+   */
   about: [
-    "I'm a <strong>Machine Learning Engineer</strong> and <strong>Mobile App Developer</strong> with a Master's in Information Technology from the University of Massachusetts Boston, with a focus on Neural Networks, Database Applications, User Interface Design, Project Management and Product Development.",
-    "I build things that run, not just notebooks: <strong>data platforms</strong> that catch bad records before they reach a report, <strong>AI agents</strong> that investigate problems but need a human to approve, and <strong>automations</strong> that turn days of manual work into seconds. I've also shipped mobile apps to the App Store and worked on the product and UX side of <strong>Rendrl</strong>, an app used in 95+ countries.",
-    "Based in <strong>Boston, MA</strong>, I'm passionate about combining cutting-edge AI with beautiful mobile experiences to solve real-world problems and create impactful solutions."
+    "I'm an entry-level <strong>data and automation builder</strong> with an <strong>MS in Computer Science and Information Technology</strong> from the University of Massachusetts Boston (2026).",
+    {
+      intro: "I build things that run, not just notebooks:",
+      items: [
+        "<strong>BuildSignal</strong>: a data-integrity platform with multi-source ingestion, entity resolution, 52 deterministic rules and an audit trail",
+        "<strong>PayOps Sentinel</strong>: an AI agent that investigates payroll exceptions through a read-only MCP server, with a human approving every step",
+        "<strong>Robot Workflow Copilot</strong>: turns plain-English instructions into validated, logged robot workflows",
+        "<strong>Campus Data Hub</strong>: a SQL Server data operations platform",
+        "<strong>Real estate price model</strong>: trained on 2.2M listings, R² 0.84 on homes it never saw"
+      ]
+    },
+    "I also do UI/UX and product work on <strong>Rendrl</strong>, a carousel app live on Google Play and the App Store. My everyday tools are Python, SQL, FastAPI, Power Automate, Power Apps, scikit-learn, AWS, Azure and Firebase.",
+    "Based in <strong>Boston, MA</strong>, I'm looking for Data Analyst, Business Analyst, Automation and Python roles in Boston or remote across the US."
   ],
 
   education: [
     // From your July 2026 GitHub edit. `alumni: false` keeps a short program out of the JSON-LD "alumniOf" list.
     { degree: "Summer Cohort", school: "Harvard Business School Foundry", date: "June 2026", alumni: false },
-    { degree: "MS in Information Technology", school: "University of Massachusetts Boston", date: "May 2026" },
+    { degree: "MS in Computer Science and Information Technology", school: "University of Massachusetts Boston", date: "May 2026" },
     { degree: "BE in Computer Science", school: "Osmania University, India", date: "June 2023" }
   ],
 
@@ -168,7 +182,6 @@ window.PORTFOLIO = {
       tech: ["Python", "FastAPI", "Pydantic", "Gemini API", "SQLite", "HTMX", "Docker", "Azure"],
       cardTech: ["FastAPI", "Gemini", "Docker", "Azure"],
       links: [{ kind: "github", label: "View Code", url: "https://github.com/saiff7/robot-workflow-copilot" }],
-      // demo: "https://robot-workflow-copilot.lemonocean-7e650d54.westus.azurecontainerapps.io/",  // returned 502 — uncomment when it is back up
       image: { src: "assets/img/projects/robot-workflow-copilot.webp", width: 1400, height: 1048, alt: "Robot Workflow Copilot execution trace: an injected object_missing failure routes to a rescan recovery step and the workflow completes" }
     },
     {
@@ -227,7 +240,11 @@ window.PORTFOLIO = {
       ],
       tech: ["Power Apps", "Power Automate", "SharePoint", "Microsoft Teams", "Power BI", "Copilot Studio"],
       cardTech: ["Power Automate", "Power Apps", "SharePoint", "Power BI"],
-      links: [{ kind: "linkedin", label: "See Demo Post", url: "https://www.linkedin.com/in/saifmd7777/recent-activity/all/" }]
+      links: [{ kind: "linkedin", label: "See Demo Post", url: "https://www.linkedin.com/in/saifmd7777/recent-activity/all/" }],
+      image: [
+        { src: "assets/img/projects/conflict-check.webp", width: 1245, height: 699, alt: "The Conflict Check Request form in Power Apps, filled in with a test request: title, opposing party, case type, requesting attorney, office, urgency, status, submitted date and an AI risk score of High", caption: "The request form attorneys fill in (Power Apps)" },
+        { src: "assets/img/projects/conflict-check-flow.webp", width: 744, height: 733, alt: "The Power Automate flow, shown in two columns: when a request is created it gets past items, filters them for matches, sets the risk level, then posts an adaptive card in Teams, waits for a response and updates the item and posts a message for either outcome", caption: "The Power Automate flow behind it: find matches, set the risk, then ask for approval in Teams" }
+      ]
     },
     {
       slug: "aasan-hifz",
@@ -325,26 +342,6 @@ window.PORTFOLIO = {
       solution: "Donors post food with photos and allergen info. AI writes alerts in English and Spanish. People find food on a map, or sign up and claim meals by SMS. Food nobody claims is flagged for drop-off at a shelter.",
       tech: ["Web App", "Generative AI", "SMS", "Interactive Maps"],
       links: [{ kind: "linkedin", label: "See Post", url: "https://www.linkedin.com/in/saifmd7777/recent-activity/all/" }]
-      // demo: "https://lastmile.cyou",  // was down (530) — uncomment when it is back up
-    },
-    {
-      slug: "video-editing",
-      title: "AI Video Editing Agent",
-      tagline: "Lets content creators edit video by saying what they want, like “add a fade transition”, instead of clicking through menus for hours.",
-      category: ["ai", "hackathon"],
-      badge: "Hackathon",
-      date: "Feb 2026",
-      meta: ["Red Hat × IBM Open Accelerator", "Built in 6 hours"],
-      metrics: [
-        { value: "6 hrs", label: "idea to working app" },
-        { value: "3", label: "layers: UI, agent, tools" },
-        { value: "1 sentence", label: "instead of many clicks" }
-      ],
-      problem: "Creators spend hours clicking sidebars, scrolling for effects and dragging clips onto a timeline, again and again.",
-      solutionLabel: "What We Built",
-      solution: "An AI agent that understands commands like “change the music to something upbeat” or “split here and delete the second part” and controls CapCut to do it, streaming its progress live.",
-      tech: ["React + Vite", "FastAPI", "LangGraph", "Google Gemini", "MCP (FastMCP)", "Python"],
-      links: [{ kind: "linkedin", label: "See Demo Post", url: "https://www.linkedin.com/in/saifmd7777/recent-activity/all/" }]
     },
     {
       slug: "boston-safety-map",
