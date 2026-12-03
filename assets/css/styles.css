@@ -233,6 +233,7 @@ button { font: inherit; color: inherit; }
 .niche-sill { height: 10px; margin: 0 -18px; border: 1px solid var(--gold); border-top: 0; }
 .bio { max-width: 720px; margin: 0 auto; text-align: center; }
 .bio p { color: var(--ink); }
+.bio .bio-list { margin: -0.2em auto 1.1em; max-width: 640px; color: var(--ink); }
 .tabula { max-width: 620px; margin: 40px auto 0; padding: 30px 28px; border: 3px double var(--gold); position: relative; text-align: center; background: var(--surface); }
 .tabula::before, .tabula::after { content: ""; position: absolute; top: 50%; width: 18px; height: 34px; border: 1px solid var(--gold); transform: translateY(-50%); background: var(--bg); }
 .tabula::before { left: -20px; border-right: 0; border-radius: 18px 0 0 18px; }
@@ -375,6 +376,8 @@ button { font: inherit; color: inherit; }
 .tabula-img figcaption { font-size: 1rem; font-style: italic; color: var(--muted); margin-top: 10px; }
 .plate { width: 100%; height: auto; color: var(--gold); background: var(--surface-2); }
 .tabula-img--plate { max-width: 560px; }
+.tabula-img--extra { max-width: 772px; margin-top: clamp(24px, 3vw, 36px); }
+.tabula-img--extra img { max-height: none; }
 .plate text { font-family: var(--f-display); fill: var(--gold-text); }
 
 .opus-block { margin-top: clamp(36px, 5vw, 52px); text-align: center; }

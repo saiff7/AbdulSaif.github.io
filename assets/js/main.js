@@ -158,7 +158,10 @@
     var ph = S.photo;
     html += '<section id="about" class="section" aria-labelledby="about-title"><div class="wrap">' + secHead("about", "De Me", "About") +
       '<figure class="niche" data-reveal><picture><source srcset="' + ph.src + '" type="image/webp"><img src="' + ph.fallback + '" width="' + ph.width + '" height="' + ph.height + '" alt="' + ph.alt + '" loading="lazy" decoding="async"></picture></figure>' +
-      '<div class="bio" data-reveal>' + D.about.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
+      '<div class="bio" data-reveal>' + D.about.map(function (p) {
+        return typeof p === "string" ? "<p>" + p + "</p>" :
+          "<p>" + p.intro + '</p><ul class="eventus bio-list">' + p.items.map(function (it) { return "<li>" + icon("leaf", "leaf") + "<span>" + it + "</span></li>"; }).join("") + "</ul>";
+      }).join("") + "</div>" +
       '<div class="tabula" data-reveal><h3>Education</h3>' + D.education.map(function (e) {
         return '<p class="degree"><strong>' + e.degree + "</strong><span>" + e.school + ' <span class="nowrap">· ' + e.date + "</span></span></p>";
       }).join("") + "</div>" +
@@ -228,8 +231,15 @@
       var meta = [cats, p.date].concat(p.meta || []).join('<span class="sep" aria-hidden="true">◆</span>');
       var links = p.links.slice();
       if (p.demo) links.unshift({ kind: "demo", label: "Live Demo", url: p.demo });
-      var img = p.image
-        ? '<figure class="tabula-img" data-reveal><svg class="pedi" viewBox="0 0 860 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"><path d="M0 33.5 L430 1 L860 33.5" vector-effect="non-scaling-stroke"/></svg><div class="frame"><img src="' + p.image.src + '" width="' + p.image.width + '" height="' + p.image.height + '" alt="' + p.image.alt + '" loading="lazy" decoding="async"></div></figure>'
+      // `image` may be one screenshot or a list; the first gets the pediment, the rest follow as smaller plates.
+      var imgs = p.image ? [].concat(p.image) : [];
+      var img = imgs.length
+        ? imgs.map(function (im, k) {
+            return '<figure class="tabula-img' + (k ? " tabula-img--extra" : "") + '" data-reveal>' +
+              (k ? "" : '<svg class="pedi" viewBox="0 0 860 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"><path d="M0 33.5 L430 1 L860 33.5" vector-effect="non-scaling-stroke"/></svg>') +
+              '<div class="frame"><img src="' + im.src + '" width="' + im.width + '" height="' + im.height + '" alt="' + im.alt + '" loading="lazy" decoding="async"></div>' +
+              (im.caption ? "<figcaption>" + im.caption + "</figcaption>" : "") + "</figure>";
+          }).join("")
         : '<figure class="tabula-img tabula-img--plate" data-reveal><div class="frame">' + plate(p, n) + "</div></figure>";
       return (i ? laurelDivider() : "") +
         '<article class="opus" id="' + p.slug + '" data-category="' + p.category.join(" ") + '" aria-labelledby="' + p.slug + '-t">' +
